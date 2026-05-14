@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Akropolis Kaltenkirchen · Authentisch Griechisch seit 1983</title>
+<meta name="description" content="Restaurant Akropolis in Kaltenkirchen – authentische griechische Küche, Gyros, Suvlaki, Platten, Meze. Seit 1983 mit Tradition, Qualität und Gastfreundschaft." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230d5eaf'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-size='40' font-style='italic' fill='white'%3Eα%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          heading: ["'Instrument Serif'", "serif"],
+          body: ["'Barlow'", "sans-serif"],
+        },
+        colors: {
+          aegean: {
+            50:  "#eaf3fb",
+            100: "#cfe2f4",
+            200: "#9cc2e6",
+            300: "#5fa0d6",
+            400: "#2f80c4",
+            500: "#1b75bc",
+            600: "#155f99",
+            700: "#0d4a7a",
+            800: "#093a61",
+            900: "#062a47",
+          },
+          gold:   "#d4af6a",
+          ivory:  "#f5f1e6",
+        },
+        borderRadius: { DEFAULT: "9999px" },
+      },
+    },
+  };
+</script>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script>window.Motion = window.FramerMotion;</script>
+
+<style>
+  html, body { background: #04101e; }
+  body { font-family: 'Barlow', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(255,255,255,0.25); color: #fff; }
+
+  /* Greek meander pattern — used as accent line in dark blue base */
+  .meander {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16'><path d='M0 14 H8 V6 H14 V12 H4 V2 H18 V14 H22 V6 H28 V12 H18 V0 M32 14 H40 V6 H46 V12 H36 V2 H50 V14 H54 V6 H60 V12 H50 V0' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='1.2' fill='none' stroke-linecap='square' stroke-linejoin='miter'/></svg>");
+    background-repeat: repeat-x;
+    background-size: 64px 16px;
+  }
+
+  /* Liquid glass — subtle */
+  .liquid-glass{
+    background: rgba(255,255,255,0.04);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before{
+    content:"";
+    position:absolute; inset:0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.45) 0%,
+      rgba(255,255,255,0.15) 20%,
+      rgba(255,255,255,0) 40%,
+      rgba(255,255,255,0) 60%,
+      rgba(255,255,255,0.15) 80%,
+      rgba(255,255,255,0.45) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+  /* Liquid glass — strong */
+  .liquid-glass-strong{
+    background: rgba(255,255,255,0.06);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(50px);
+    -webkit-backdrop-filter: blur(50px);
+    border: none;
+    box-shadow: 4px 4px 4px rgba(0,0,0,0.06), inset 0 1px 1px rgba(255,255,255,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass-strong::before{
+    content:"";
+    position:absolute; inset:0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(180deg,
+      rgba(255,255,255,0.5) 0%,
+      rgba(255,255,255,0.2) 20%,
+      rgba(255,255,255,0) 40%,
+      rgba(255,255,255,0) 60%,
+      rgba(255,255,255,0.2) 80%,
+      rgba(255,255,255,0.5) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Animated dish: plate spin + steam */
+  @keyframes steam {
+    0%   { transform: translateY(0) translateX(0) scale(0.9); opacity: 0; }
+    20%  { opacity: 0.7; }
+    100% { transform: translateY(-60px) translateX(8px) scale(1.3); opacity: 0; }
+  }
+  .steam-puff { animation: steam 3.2s ease-in-out infinite; }
+
+  @keyframes slowspin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .slow-spin { animation: slowspin 60s linear infinite; }
+
+  @keyframes float-y {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-10px); }
+  }
+  .float-y { animation: float-y 5s ease-in-out infinite; }
+
+  /* Aegean ambient backdrop (used behind videos as fallback) */
+  .aegean-bg{
+    background:
+      radial-gradient(60% 50% at 20% 10%, rgba(95,160,214,0.30), transparent 60%),
+      radial-gradient(50% 50% at 85% 15%, rgba(212,175,106,0.18), transparent 60%),
+      radial-gradient(60% 60% at 50% 100%, rgba(13,90,175,0.55), transparent 60%),
+      linear-gradient(180deg, #062236 0%, #04101e 60%, #020a14 100%);
+  }
+  .santorini-bg{
+    background:
+      radial-gradient(40% 30% at 50% 0%, rgba(255,255,255,0.10), transparent 70%),
+      radial-gradient(70% 50% at 50% 100%, rgba(13,75,140,0.7), transparent 70%),
+      linear-gradient(180deg, #0a3a6c 0%, #093a61 35%, #062236 65%, #03101f 100%);
+  }
+  .menu-bg{
+    background:
+      radial-gradient(70% 60% at 10% 0%, rgba(15,74,122,0.55), transparent 60%),
+      radial-gradient(70% 60% at 100% 100%, rgba(212,175,106,0.18), transparent 60%),
+      linear-gradient(180deg, #04101e 0%, #051a30 50%, #04101e 100%);
+  }
+
+  /* Subtle scanline / film grain */
+  .grain{
+    position:absolute; inset:0; pointer-events:none; opacity:0.05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='1'/></svg>");
+  }
+
+  /* Hide menu scrollbar in horizontal tabs */
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  .no-scrollbar{ scrollbar-width: none; }
+
+  /* Smooth focus rings */
+  a:focus-visible, button:focus-visible { outline: 2px solid rgba(255,255,255,0.6); outline-offset: 3px; border-radius: 9999px; }
+</style>
+</head>
+<body class="bg-black">
+<div id="root"></div>
+
+<script type="text/babel" data-presets="env,react">
+  // Suppress benign Framer Motion list-key warnings
+  const _err = console.error;
+  console.error = (...args) => {
+    const s = typeof args[0] === "string" ? args[0] : "";
+    if (s.includes("Each child in a list should have a unique") ||
+        s.includes("validateDOMNesting")) return;
+    _err.apply(console, args);
+  };
+
+  const { useEffect, useRef, useState } = React;
+  const { motion, AnimatePresence } = window.Motion;
+
+  /* ----------------------- Icons (inline SVG, currentColor) ------------- */
+  const ArrowUpRight = (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" {...p}>
+      <path d="M7 17L17 7"/><path d="M7 7h10v10"/>
+    </svg>
+  );
+  const Play = (p) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...p}><polygon points="6 4 20 12 6 20 6 4" /></svg>
+  );
+  const Phone = (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" {...p}>
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </svg>
+  );
+  const MapPin = (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" {...p}>
+      <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+    </svg>
+  );
+  const Clock = (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" {...p}>
+      <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/>
+    </svg>
+  );
+  const Download = (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" {...p}>
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+  );
+  const Globe = (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" {...p}>
+      <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 0 20M12 2a15.3 15.3 0 0 0 0 20"/>
+    </svg>
+  );
+  const Star = (p) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...p}>
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </svg>
+  );
+  const Flame = (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" {...p}>
+      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+    </svg>
+  );
+  const Leaf = (p) => (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
+      strokeLinecap="round" strokeLinejoin="round" {...p}>
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.96c1 1.51 1 3.04 1 4.79 0 4.92-3.4 9.8-9.2 12.25"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/>
+    </svg>
+  );
+
+  /* ----------------------- BlurText (word-by-word) ----------------------- */
+  function BlurText({ text, className = "", delay = 0, as: Tag = "p" }) {
+    const ref = useRef(null);
+    const [inView, setInView] = useState(false);
+
+    useEffect(() => {
+      if (!ref.current) return;
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { setInView(true); io.disconnect(); } }),
+        { threshold: 0.1 }
+      );
+      io.observe(ref.current);
+      return () => io.disconnect();
+    }, []);
+
+    const words = text.split(" ");
+    return (
+      <Tag ref={ref} className={className}
+        style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", rowGap: "0.1em" }}>
+        {words.map((w, i) => (
+          <motion.span
+            key={`${w}-${i}`}
+            style={{ display: "inline-block", marginRight: "0.28em" }}
+            initial={{ filter: "blur(10px)", opacity: 0, y: 50 }}
+            animate={inView ? {
+              filter: ["blur(10px)", "blur(5px)", "blur(0px)"],
+              opacity: [0, 0.5, 1],
+              y: [50, -5, 0],
+            } : {}}
+            transition={{
+              duration: 0.7,
+              times: [0, 0.5, 1],
+              ease: "easeOut",
+              delay: delay + (i * 100) / 1000,
+            }}
+          >{w}</motion.span>
+        ))}
+      </Tag>
+    );
+  }
+
+  /* ----------------------- FadingVideo (rAF crossfade) ------------------- */
+  const FADE_MS = 500;
+  const FADE_OUT_LEAD = 0.55;
+
+  function FadingVideo({ src, poster, className, style }) {
+    const ref = useRef(null);
+    const rafRef = useRef(null);
+    const fadingOutRef = useRef(false);
+
+    useEffect(() => {
+      const v = ref.current;
+      if (!v) return;
+      v.style.opacity = "0";
+
+      const fadeTo = (target, duration) => {
+        if (rafRef.current) cancelAnimationFrame(rafRef.current);
+        const start = performance.now();
+        const from = parseFloat(v.style.opacity || "0");
+        const step = (t) => {
+          const p = Math.min(1, (t - start) / duration);
+          v.style.opacity = String(from + (target - from) * p);
+          if (p < 1) rafRef.current = requestAnimationFrame(step);
+        };
+        rafRef.current = requestAnimationFrame(step);
+      };
+
+      const onLoaded = () => { v.style.opacity = "0"; v.play().catch(() => {}); fadeTo(1, FADE_MS); };
+      const onTime = () => {
+        if (!fadingOutRef.current && v.duration && v.duration - v.currentTime <= FADE_OUT_LEAD && v.duration - v.currentTime > 0) {
+          fadingOutRef.current = true;
+          fadeTo(0, FADE_MS);
+        }
+      };
+      const onEnded = () => {
+        v.style.opacity = "0";
+        setTimeout(() => {
+          v.currentTime = 0;
+          v.play().catch(() => {});
+          fadingOutRef.current = false;
+          fadeTo(1, FADE_MS);
+        }, 100);
+      };
+
+      v.addEventListener("loadeddata", onLoaded);
+      v.addEventListener("timeupdate", onTime);
+      v.addEventListener("ended", onEnded);
+      return () => {
+        if (rafRef.current) cancelAnimationFrame(rafRef.current);
+        v.removeEventListener("loadeddata", onLoaded);
+        v.removeEventListener("timeupdate", onTime);
+        v.removeEventListener("ended", onEnded);
+      };
+    }, [src]);
+
+    return (
+      <video ref={ref}
+        autoPlay muted playsInline preload="auto"
+        poster={poster}
+        className={className}
+        style={{ opacity: 0, ...style }}>
+        <source src={src} type="video/mp4" />
+      </video>
+    );
+  }
+
+  /* ----------------------- Animated Dish SVGs --------------------------- */
+  // Gyros: pita with stacked meat + tomato + sauce + steam
+  function GyrosArt() {
+    return (
+      <svg viewBox="0 0 200 200" className="w-full h-full">
+        <defs>
+          <radialGradient id="plate" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95"/>
+            <stop offset="78%" stopColor="#e8eef6" stopOpacity="0.95"/>
+            <stop offset="100%" stopColor="#9cc2e6" stopOpacity="0.9"/>
+          </radialGradient>
+          <linearGradient id="pita" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f3d28b"/><stop offset="100%" stopColor="#c79750"/>
+          </linearGradient>
+          <linearGradient id="meat" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#a96a3a"/><stop offset="100%" stopColor="#6f3f1b"/>
+          </linearGradient>
+        </defs>
+        {/* Plate */}
+        <g className="slow-spin" style={{ transformOrigin: "100px 110px" }}>
+          <ellipse cx="100" cy="118" rx="84" ry="22" fill="#0d4a7a" opacity="0.35" />
+          <ellipse cx="100" cy="112" rx="78" ry="20" fill="url(#plate)" />
+          <ellipse cx="100" cy="112" rx="78" ry="20" fill="none" stroke="#0d5eaf" strokeWidth="1.5" opacity="0.7"/>
+          <ellipse cx="100" cy="112" rx="62" ry="14" fill="none" stroke="#1b75bc" strokeWidth="1" opacity="0.5"/>
+        </g>
+        {/* Steam */}
+        <g fill="#ffffff" opacity="0.6">
+          <circle className="steam-puff" cx="85" cy="60" r="5" style={{ animationDelay: "0s" }}/>
+          <circle className="steam-puff" cx="100" cy="55" r="6" style={{ animationDelay: "0.6s" }}/>
+          <circle className="steam-puff" cx="118" cy="62" r="4" style={{ animationDelay: "1.1s" }}/>
+          <circle className="steam-puff" cx="92" cy="48" r="3" style={{ animationDelay: "1.5s" }}/>
+        </g>
+        {/* Pita */}
+        <ellipse cx="100" cy="108" rx="58" ry="12" fill="url(#pita)" />
+        <ellipse cx="100" cy="106" rx="58" ry="11" fill="none" stroke="#7a4a1a" strokeWidth="0.8" opacity="0.5"/>
+        {/* Meat stack */}
+        <ellipse cx="100" cy="98" rx="48" ry="9" fill="url(#meat)"/>
+        <ellipse cx="100" cy="92" rx="42" ry="8" fill="url(#meat)"/>
+        <ellipse cx="100" cy="86" rx="36" ry="7" fill="url(#meat)"/>
+        <ellipse cx="100" cy="80" rx="28" ry="6" fill="url(#meat)"/>
+        {/* Char marks */}
+        <g stroke="#3a1d09" strokeWidth="0.7" opacity="0.6" fill="none">
+          <line x1="70" y1="98" x2="76" y2="95"/>
+          <line x1="90" y1="93" x2="98" y2="91"/>
+          <line x1="108" y1="88" x2="118" y2="86"/>
+        </g>
+        {/* Tomato + zaziki dots */}
+        <circle cx="72" cy="102" r="3.5" fill="#d04a3a"/>
+        <circle cx="128" cy="100" r="3.5" fill="#d04a3a"/>
+        <circle cx="88" cy="104" r="2.5" fill="#f5f1e6"/>
+        <circle cx="118" cy="103" r="2.5" fill="#f5f1e6"/>
+        {/* Parsley */}
+        <circle cx="100" cy="76" r="2" fill="#7bb661"/>
+        <circle cx="106" cy="80" r="1.6" fill="#7bb661"/>
+      </svg>
+    );
+  }
+
+  // Platter: three meats + sides
+  function PlatterArt() {
+    return (
+      <svg viewBox="0 0 200 200" className="w-full h-full">
+        <defs>
+          <radialGradient id="platep" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95"/>
+            <stop offset="78%" stopColor="#e8eef6" stopOpacity="0.95"/>
+            <stop offset="100%" stopColor="#9cc2e6" stopOpacity="0.9"/>
+          </radialGradient>
+        </defs>
+        <g className="slow-spin" style={{ transformOrigin: "100px 110px" }}>
+          <ellipse cx="100" cy="120" rx="88" ry="24" fill="#0d4a7a" opacity="0.35"/>
+          <ellipse cx="100" cy="112" rx="84" ry="22" fill="url(#platep)"/>
+          <ellipse cx="100" cy="112" rx="84" ry="22" fill="none" stroke="#0d5eaf" strokeWidth="1.5" opacity="0.7"/>
+        </g>
+        {/* Steam */}
+        <g fill="#ffffff" opacity="0.55">
+          <circle className="steam-puff" cx="80" cy="60" r="5" />
+          <circle className="steam-puff" cx="100" cy="55" r="6" style={{ animationDelay: "0.5s" }}/>
+          <circle className="steam-puff" cx="120" cy="60" r="5" style={{ animationDelay: "1s" }}/>
+        </g>
+        {/* Gyros pile (left) */}
+        <ellipse cx="68" cy="98" rx="22" ry="9" fill="#6f3f1b"/>
+        <ellipse cx="68" cy="92" rx="18" ry="7" fill="#a96a3a"/>
+        <ellipse cx="68" cy="88" rx="12" ry="5" fill="#7a4720"/>
+        {/* Suvlaki skewer (center) */}
+        <rect x="86" y="78" width="32" height="6" rx="3" fill="#a96a3a"/>
+        <rect x="86" y="88" width="32" height="6" rx="3" fill="#8c5224"/>
+        <line x1="78" y1="81" x2="126" y2="81" stroke="#cfa66a" strokeWidth="1.5"/>
+        <line x1="78" y1="91" x2="126" y2="91" stroke="#cfa66a" strokeWidth="1.5"/>
+        {/* Bifteki (right) */}
+        <ellipse cx="138" cy="100" rx="18" ry="9" fill="#7a3f15"/>
+        <ellipse cx="138" cy="98" rx="16" ry="7" fill="#a55a25"/>
+        {/* Rice scoop */}
+        <ellipse cx="60" cy="118" rx="20" ry="6" fill="#fbf3da"/>
+        <circle cx="58" cy="116" r="0.8" fill="#e8d9a8"/>
+        <circle cx="64" cy="118" r="0.8" fill="#e8d9a8"/>
+        <circle cx="56" cy="120" r="0.8" fill="#e8d9a8"/>
+        {/* Fries */}
+        <g fill="#e7b450" stroke="#a87622" strokeWidth="0.5">
+          <rect x="130" y="115" width="3" height="11" rx="1"/>
+          <rect x="136" y="113" width="3" height="13" rx="1"/>
+          <rect x="142" y="116" width="3" height="10" rx="1"/>
+          <rect x="148" y="114" width="3" height="12" rx="1"/>
+        </g>
+        {/* Zaziki bowl */}
+        <ellipse cx="100" cy="120" rx="14" ry="5" fill="#f5f1e6"/>
+        <ellipse cx="100" cy="119" rx="14" ry="5" fill="none" stroke="#0d5eaf" strokeWidth="1" opacity="0.7"/>
+        <circle cx="98" cy="119" r="1" fill="#7bb661"/>
+        <circle cx="103" cy="120" r="1" fill="#7bb661"/>
+      </svg>
+    );
+  }
+
+  // Meze: small dishes around a central pita
+  function MezeArt() {
+    return (
+      <svg viewBox="0 0 200 200" className="w-full h-full">
+        <defs>
+          <radialGradient id="platem" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92"/>
+            <stop offset="100%" stopColor="#9cc2e6" stopOpacity="0.85"/>
+          </radialGradient>
+        </defs>
+        <g className="slow-spin" style={{ transformOrigin: "100px 105px" }}>
+          <ellipse cx="100" cy="112" rx="86" ry="22" fill="#0d4a7a" opacity="0.3"/>
+          <ellipse cx="100" cy="105" rx="82" ry="20" fill="url(#platem)"/>
+          <ellipse cx="100" cy="105" rx="82" ry="20" fill="none" stroke="#0d5eaf" strokeWidth="1.5" opacity="0.7"/>
+        </g>
+        {/* Zaziki bowl */}
+        <ellipse cx="58" cy="98" rx="18" ry="7" fill="#0d5eaf"/>
+        <ellipse cx="58" cy="96" rx="16" ry="6" fill="#f5f1e6"/>
+        <circle cx="56" cy="96" r="1" fill="#7bb661"/>
+        <circle cx="61" cy="97" r="1" fill="#7bb661"/>
+        {/* Taramas bowl */}
+        <ellipse cx="142" cy="98" rx="18" ry="7" fill="#0d5eaf"/>
+        <ellipse cx="142" cy="96" rx="16" ry="6" fill="#f4b5a4"/>
+        {/* Olives */}
+        <circle cx="92" cy="86" r="3" fill="#1b1b1b"/>
+        <circle cx="100" cy="84" r="3" fill="#4a4a1b"/>
+        <circle cx="108" cy="86" r="3" fill="#1b1b1b"/>
+        {/* Feta cube */}
+        <rect x="86" y="92" width="10" height="8" fill="#fff" stroke="#cfd9e8"/>
+        <rect x="98" y="93" width="9" height="7" fill="#f5f1e6" stroke="#cfd9e8"/>
+        {/* Peperoni */}
+        <path d="M115 90 Q120 84 122 92 Q125 100 118 100 Z" fill="#76b15a"/>
+        {/* Pita center */}
+        <ellipse cx="100" cy="108" rx="22" ry="6" fill="#f3d28b" stroke="#a87622" strokeWidth="0.8"/>
+        {/* Steam */}
+        <g fill="#ffffff" opacity="0.55">
+          <circle className="steam-puff" cx="100" cy="65" r="4" style={{ animationDelay: "0.3s" }}/>
+          <circle className="steam-puff" cx="92" cy="70" r="3" style={{ animationDelay: "0.9s" }}/>
+        </g>
+      </svg>
+    );
+  }
+
+  /* ----------------------- Greek pillar accent --------------------------- */
+  const PillarAccent = ({ className }) => (
+    <svg viewBox="0 0 80 200" className={className} fill="none">
+      <rect x="20" y="20" width="40" height="155" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)"/>
+      <g stroke="rgba(255,255,255,0.18)" strokeWidth="1">
+        {Array.from({length:8}).map((_,i)=>(<line key={i} x1={26+i*4} y1="25" x2={26+i*4} y2="170"/>))}
+      </g>
+      <rect x="14" y="14" width="52" height="10" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)"/>
+      <rect x="10" y="172" width="60" height="14" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)"/>
+      <rect x="6"  y="186" width="68" height="6"  fill="rgba(255,255,255,0.18)"/>
+    </svg>
+  );
+
+  /* ----------------------- Navbar ---------------------------------------- */
+  function Navbar() {
+    const [open, setOpen] = useState(false);
+    const Link = ({ href, children }) => (
+      <a href={href} onClick={() => setOpen(false)}
+         className="px-3 py-2 text-sm font-medium text-white/90 font-body hover:text-white transition-colors">
+        {children}
+      </a>
+    );
+    return (
+      <nav className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-8 lg:px-16">
+        <div className="flex items-center justify-between">
+          {/* logo */}
+          <a href="#home" className="liquid-glass w-12 h-12 rounded-full flex items-center justify-center shrink-0" aria-label="Akropolis – Startseite">
+            <span className="font-heading italic text-white text-3xl leading-none -mt-1">α</span>
+          </a>
+
+          {/* center desktop */}
+          <div className="hidden lg:flex liquid-glass rounded-full px-1.5 py-1.5 items-center gap-0.5">
+            <Link href="#home">Heim</Link>
+            <Link href="#speisekarte">Speisekarte</Link>
+            <Link href="#ueber-uns">Über uns</Link>
+            <Link href="#oeffnungszeiten">Öffnungszeiten</Link>
+            <Link href="#kontakt">Kontakt</Link>
+            <a href="#reservieren"
+               className="ml-1 inline-flex items-center gap-1.5 bg-white text-black rounded-full px-4 py-2 text-sm font-medium whitespace-nowrap hover:bg-white/90 transition">
+              Tisch reservieren <ArrowUpRight className="h-4 w-4"/>
+            </a>
+          </div>
+
+          {/* mobile actions */}
+          <div className="flex lg:hidden items-center gap-2">
+            <a href="#reservieren"
+               className="bg-white text-black rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap">
+              Reservieren
+            </a>
+            <button onClick={() => setOpen(o=>!o)} aria-label="Menü"
+              className="liquid-glass w-12 h-12 rounded-full flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-white">
+                {open ? <><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></>
+                      : <><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></>}
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {open && (
+            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+              className="lg:hidden mt-3 liquid-glass-strong rounded-3xl p-4 flex flex-col">
+              <Link href="#home">Heim</Link>
+              <Link href="#spezialitaeten">Spezialitäten</Link>
+              <Link href="#speisekarte">Speisekarte</Link>
+              <Link href="#ueber-uns">Über uns</Link>
+              <Link href="#oeffnungszeiten">Öffnungszeiten</Link>
+              <Link href="#kontakt">Kontakt</Link>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+    );
+  }
+
+  /* ----------------------- HERO ----------------------------------------- */
+  function Hero() {
+    const HERO_VIDEO = "https://cdn.pixabay.com/video/2020/06/23/42830-433200504_large.mp4";
+    const HERO_POSTER = "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=1920&q=80";
+
+    return (
+      <section id="home" className="relative w-full min-h-[100svh] overflow-hidden santorini-bg">
+        {/* Background video */}
+        <FadingVideo
+          src={HERO_VIDEO}
+          poster={HERO_POSTER}
+          className="absolute left-1/2 top-0 -translate-x-1/2 object-cover object-top z-0"
+          style={{ width: "120%", height: "120%" }}
+        />
+        {/* Aegean overlay tint (subtle) */}
+        <div className="absolute inset-0 z-[1] pointer-events-none" style={{
+          background:"linear-gradient(180deg, rgba(4,16,30,0.35) 0%, rgba(4,16,30,0.1) 30%, rgba(4,16,30,0.0) 50%, rgba(4,16,30,0.55) 100%)"
+        }}/>
+        <div className="grain"/>
+
+        {/* Decorative meander */}
+        <div className="absolute top-24 left-0 right-0 h-4 meander z-[2] opacity-60"/>
+
+        {/* Content */}
+        <div className="relative z-10 flex flex-col min-h-[100svh]">
+          <Navbar/>
+
+          <div className="flex-1 flex flex-col items-center justify-center text-center pt-28 px-4">
+
+            <motion.div
+              initial={{ filter:"blur(10px)", opacity:0, y:20 }}
+              animate={{ filter:"blur(0px)", opacity:1, y:0 }}
+              transition={{ duration: 0.7, delay: 0.4, ease:"easeOut" }}
+              className="liquid-glass rounded-full inline-flex items-center gap-2 pl-1 pr-3 py-1">
+              <span className="bg-white text-black rounded-full px-3 py-1 text-xs font-semibold tracking-wide">SEIT 1983</span>
+              <span className="text-sm text-white/90 font-body">Authentische Griechische Küche in Kaltenkirchen</span>
+            </motion.div>
+
+            <div className="mt-6">
+              <BlurText
+                as="h1"
+                text="Καλώς ορίσατε im Akropolis"
+                delay={0.5}
+                className="text-5xl md:text-7xl lg:text-[5.5rem] font-heading italic text-white leading-[0.85] max-w-3xl tracking-[-3px]"
+              />
+              <BlurText
+                as="p"
+                text="Griechische Tradition auf Ihrem Teller"
+                delay={1.1}
+                className="mt-3 text-2xl md:text-3xl font-heading italic text-gold/95 tracking-tight"
+              />
+            </div>
+
+            <motion.p
+              initial={{ filter:"blur(10px)", opacity:0, y:20 }}
+              animate={{ filter:"blur(0px)", opacity:1, y:0 }}
+              transition={{ duration: 0.7, delay: 1.4, ease:"easeOut" }}
+              className="mt-5 text-sm md:text-base text-white max-w-xl font-body font-light leading-relaxed">
+              Gyros am offenen Grill, hausgemachtes Zaziki, herzliche Gastfreundschaft —
+              im Herzen Kaltenkirchens seit über vier Jahrzehnten.
+            </motion.p>
+
+            <motion.div
+              initial={{ filter:"blur(10px)", opacity:0, y:20 }}
+              animate={{ filter:"blur(0px)", opacity:1, y:0 }}
+              transition={{ duration: 0.7, delay: 1.6, ease:"easeOut" }}
+              className="flex flex-wrap items-center justify-center gap-4 mt-8">
+              <a href="#reservieren"
+                 className="liquid-glass-strong rounded-full px-5 py-2.5 text-sm font-medium text-white inline-flex items-center gap-2 hover:scale-[1.02] transition-transform">
+                Tisch reservieren <ArrowUpRight className="h-5 w-5"/>
+              </a>
+              <a href="#speisekarte"
+                 className="text-white text-sm font-medium inline-flex items-center gap-2 hover:opacity-80 transition">
+                Speisekarte ansehen <Play className="h-4 w-4"/>
+              </a>
+            </motion.div>
+
+            {/* Stats */}
+            <motion.div
+              initial={{ filter:"blur(10px)", opacity:0, y:20 }}
+              animate={{ filter:"blur(0px)", opacity:1, y:0 }}
+              transition={{ duration: 0.7, delay: 1.8, ease:"easeOut" }}
+              className="flex items-stretch gap-4 mt-10 flex-wrap justify-center">
+              {[
+                { Icon: Clock, num: "42+ Jahre", label: "Familientradition seit 1983" },
+                { Icon: Star,  num: "100+",    label: "Spezialitäten auf der Karte" },
+                { Icon: Flame, num: "100%",    label: "Gyros frisch vom Grill" },
+              ].map(({Icon,num,label},i) => (
+                <div key={i} className="liquid-glass p-5 w-[200px] rounded-[1.25rem] text-left">
+                  <Icon className="h-7 w-7 text-white"/>
+                  <div className="text-4xl font-heading italic text-white tracking-[-1px] leading-none mt-3">{num}</div>
+                  <div className="text-xs text-white font-body font-light mt-2 leading-snug">{label}</div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Bottom partners */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 2, ease: "easeOut" }}
+            className="flex flex-col items-center gap-4 pb-8 px-4">
+            <div className="liquid-glass rounded-full px-4 py-1.5 text-xs font-medium text-white">
+              Beliebte Spezialitäten des Hauses
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-x-10 md:gap-x-16 gap-y-2 text-white font-heading italic text-2xl md:text-3xl tracking-tight">
+              <span>Gyros</span><span>·</span>
+              <span>Suvlaki</span><span>·</span>
+              <span>Bifteki</span><span>·</span>
+              <span>Metaxa</span><span>·</span>
+              <span>Meze</span>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    );
+  }
+
+  /* ----------------------- SPEZIALITÄTEN -------------------------------- */
+  function Spezialitaeten() {
+    const CAP_VIDEO = "https://cdn.pixabay.com/video/2022/10/27/137172-764034891_large.mp4";
+    const CAP_POSTER = "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80";
+
+    const cards = [
+      {
+        Art: GyrosArt,
+        title: "Gyros vom Grill",
+        body: "Am offenen Grill nach traditioneller Art gewürzt — serviert mit hausgemachtem Zaziki, knusprigen Kartoffeln und Krautsalat.",
+        tags: ["Hausgemacht", "Offener Grill", "Mit Zaziki", "Klassiker"],
+      },
+      {
+        Art: PlatterArt,
+        title: "Mediterrane Platten",
+        body: "Olympia, Athen, Knossos & Irodion — großzügige Platten mit Suvlaki, Bifteki, Lammfilet und Beilagen.",
+        tags: ["Für Genießer", "Vielfalt", "Reichlich", "Vom Lamm"],
+      },
+      {
+        Art: MezeArt,
+        title: "Meze & Vorspeisen",
+        body: "Zaziki, Taramas, Saganaki, gebratene Peperoni — kleine Köstlichkeiten zum Teilen mit warmem hausgemachten Brot.",
+        tags: ["Zum Teilen", "Hausgemachtes Brot", "Schafskäse", "Pikant"],
+      },
+    ];
+
+    return (
+      <section id="spezialitaeten" className="relative w-full min-h-screen overflow-hidden aegean-bg">
+        <FadingVideo
+          src={CAP_VIDEO}
+          poster={CAP_POSTER}
+          className="absolute inset-0 w-full h-full object-cover z-0"
+        />
+        <div className="absolute inset-0 z-[1]" style={{
+          background: "linear-gradient(180deg, rgba(4,16,30,0.55) 0%, rgba(4,16,30,0.35) 50%, rgba(4,16,30,0.7) 100%)"
+        }}/>
+        <div className="grain"/>
+
+        <div className="relative z-10 px-6 md:px-12 lg:px-20 pt-24 pb-16 flex flex-col min-h-screen">
+          <div className="mb-auto">
+            <div className="h-4 meander mb-6 opacity-60 max-w-[260px]"/>
+            <div className="text-sm font-body text-white/80 mb-4">// Spezialitäten</div>
+            <h2 className="font-heading italic text-white text-5xl md:text-7xl lg:text-[5.5rem] leading-[0.9] tracking-[-2px]">
+              Aus unserer<br/>griechischen Küche
+            </h2>
+            <p className="mt-5 text-white/85 max-w-xl font-body font-light">
+              Drei Säulen unseres Restaurants — jedes Gericht mit Liebe zum Detail und nach Rezepten, die seit Generationen weitergegeben werden.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14">
+            {cards.map(({Art, title, body, tags}, i) => (
+              <motion.div
+                key={title}
+                initial={{ opacity: 0, y: 30, filter:"blur(8px)" }}
+                whileInView={{ opacity: 1, y: 0, filter:"blur(0px)" }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, delay: i*0.12, ease: "easeOut" }}
+                className="liquid-glass rounded-[1.25rem] p-6 min-h-[420px] flex flex-col">
+
+                <div className="flex items-start justify-between gap-4">
+                  <div className="liquid-glass rounded-[0.85rem] w-12 h-12 flex items-center justify-center shrink-0">
+                    <Flame className="h-5 w-5 text-white"/>
+                  </div>
+                  <div className="flex flex-wrap justify-end gap-1.5 max-w-[70%]">
+                    {tags.map(t => (
+                      <span key={t} className="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="relative my-4 flex-1 flex items-center justify-center">
+                  <div className="float-y w-full max-w-[260px] aspect-square">
+                    <Art/>
+                  </div>
+                </div>
+
+                <div className="mt-2">
+                  <h3 className="font-heading italic text-white text-3xl md:text-4xl tracking-[-1px] leading-none">{title}</h3>
+                  <p className="mt-3 text-sm text-white/90 font-body font-light leading-snug max-w-[34ch]">{body}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  /* ----------------------- ÜBER UNS -------------------------------------- */
+  function UeberUns() {
+    return (
+      <section id="ueber-uns" className="relative w-full py-24 md:py-32 overflow-hidden">
+        <div className="absolute inset-0 santorini-bg"/>
+        <div className="grain"/>
+        <div className="relative z-10 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+
+          <div>
+            <div className="text-sm font-body text-white/80 mb-4">// Über uns</div>
+            <BlurText as="h2" text="Seit 1983 mit Herz, Hand und Hellas"
+              className="font-heading italic text-white text-4xl md:text-6xl leading-[0.95] tracking-[-1.5px] text-left justify-start" />
+            <div className="h-4 meander my-6 opacity-60 max-w-[200px]"/>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="space-y-5 text-white/90 font-body font-light text-base md:text-lg leading-relaxed max-w-xl">
+              <p>Seit 1983 verwöhnen wir unsere Gäste mit authentischen griechischen Spezialitäten in familiärer Atmosphäre.</p>
+              <p>Unser Restaurant <span className="font-heading italic text-white text-xl">Akropolis</span> in Kaltenkirchen steht für Tradition, Qualität und Gastfreundschaft.</p>
+              <p>Erleben Sie die Vielfalt der griechischen Küche in unserem authentisch eingerichteten Restaurant — vom offenen Grill bis zum letzten Schluck Metaxa.</p>
+            </motion.div>
+
+            <div className="flex flex-wrap gap-3 mt-8">
+              {["Familiengeführt","Hausgemachtes Brot","Offener Grill","Frische Zutaten","Außer Haus möglich"].map(t => (
+                <span key={t} className="liquid-glass rounded-full px-3.5 py-1.5 text-xs text-white/90 font-body">{t}</span>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Greek pillar grid */}
+          <div className="relative h-[480px] hidden lg:block">
+            <div className="absolute inset-0 grid grid-cols-3 gap-4 px-6">
+              {[0,1,2].map(i => (
+                <motion.div key={i}
+                  initial={{ y: 30, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1, delay: i*0.15 }}
+                  className="self-end">
+                  <PillarAccent className="w-full h-[440px]"/>
+                </motion.div>
+              ))}
+            </div>
+            <div className="absolute bottom-0 left-0 right-0 h-4 meander opacity-50"/>
+            <div className="absolute top-4 left-1/2 -translate-x-1/2 liquid-glass-strong rounded-full px-5 py-3 flex items-center gap-3">
+              <span className="font-heading italic text-3xl text-white">α</span>
+              <div>
+                <div className="font-heading italic text-white text-xl leading-none">Akropolis</div>
+                <div className="text-[11px] text-white/80 tracking-wider uppercase">Kaltenkirchen · seit 1983</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  /* ----------------------- SPEISEKARTE ----------------------------------- */
+  const MENU = {
+    "Mittagstisch":[
+      ["201","Grill-Platte","Putensteak, Schweinesteak & Hacksteak, frittierte Kartoffeln, Krautsalat","12,90"],
+      ["203","Knossos-Platte","Gyros, Schweinesteak, Hacksteak, frittierte Kartoffeln, Krautsalat","12,90"],
+      ["205","Gyros-Auflauf","Gyros in Metaxasoße mit Käse überbacken, frittierte Kartoffeln, warmes Brot","14,50"],
+      ["210","Gyros","mit frittierten Kartoffeln und Krautsalat","11,90"],
+      ["211","Gyros mit Metaxasoße","frittierte Kartoffeln, Krautsalat","12,90"],
+      ["217","Irodion-Platte","Lammfilet & Hähnchenbrust in indischer Soße, Kartoffeln, Krautsalat","16,90"],
+      ["218","Pizza Gyros","mit Schinken, Schafskäse, Zwiebeln & Salami","11,90"],
+    ],
+    "Vorspeisen & Salate":[
+      ["11","Zaziki","mit hausgemachtem warmem Brot","4,90"],
+      ["12","Taramas","Fischrogensalat","6,90"],
+      ["14","Orektiko","½ Zaziki, ½ Taramas","7,00"],
+      ["20","Kalte Platte","Zaziki, Taramas, Schafskäse, Tomaten, Bohnen, Oliven, Peperoni, Dolmadaki","11,90"],
+      ["21","Saganaki","Schafskäse aus der Pfanne","9,00"],
+      ["24","Calamaris","aus der Pfanne","10,50"],
+      ["227","Gebratene Peperoni","mit Knoblauch","6,90"],
+      ["4","Bauernsalat","Tomaten, Gurken, Zwiebeln, Eisberg, Oliven, Peperoni, Schafskäse, warmes Brot","10,50"],
+      ["142","Bauernsalat mit Gyros","klassisch, mit warmem Brot","14,50"],
+    ],
+    "Spezialitäten vom Grill":[
+      ["34","Gyros","mit Zaziki, frittierten Kartoffeln & Krautsalat","16,50"],
+      ["36","Lamm-Suvlaki-Gyros","1 Lammspieß mit Gyros, Zaziki, Kartoffeln, Krautsalat","20,90"],
+      ["38","Suvlaki","2 Fleischspießchen, Zaziki, Kartoffeln, Krautsalat","16,00"],
+      ["43","Bifteki","vom Schweinehack mit Käsefüllung, Reis, Kartoffeln, Krautsalat","17,90"],
+      ["444","Bifteki Metaxa","in Metaxasoße mit Käse überbacken","21,50"],
+      ["47","Leber-Gyros","Rinderleber & Gyros, Reis, Zaziki, Kartoffeln, Krautsalat","17,90"],
+      ["50","Suvlaki vom Lamm","2 Lammspieße, Zaziki, Kartoffeln, Krautsalat","23,90"],
+      ["551","Vassilis-Gyrosplatte","Lammfilet, Gyros & Rumpsteak, Reis, Kartoffeln, Krautsalat","21,50"],
+      ["52","Rumpsteak 300 g","Kräuterbutter, Reis, Kartoffeln, Krautsalat","27,50"],
+      ["57","Lammfilets","3 zarte Filets, Kräuterbutter, Reis, Kartoffeln, Krautsalat","24,50"],
+    ],
+    "Fleischplatten":[
+      ["60","Olympia-Platte","Suvlaki, Suzuki & Gyros, Zaziki, Reis, Kartoffeln, Krautsalat","19,50"],
+      ["61","Athen-Platte","Suvlaki, Leber & Gyros, Zaziki, Reis, Kartoffeln, Krautsalat","19,50"],
+      ["671","Lamm-Platte","2 Lammkoteletts & 2 Lammfilets, Zaziki, Reis, Kartoffeln, Krautsalat","26,90"],
+      ["74","Stifado","Rind- oder Lammfleisch mit Zwiebeln in Tomatensoße, warmes Brot","18,50"],
+    ],
+    "Fisch & Meeresfrüchte":[
+      ["77","Muscheln Matrosenart","frische Seemuscheln in Weißweinsud (Saison)","19,50"],
+      ["78","Muscheln Provencal","in Tomatensoße, pikant gewürzt (Saison)","19,50"],
+      ["81","Calamaris","mit Zaziki, Kartoffeln, Krautsalat","18,50"],
+      ["84","Xifias","gebratener Schwertfisch, Reis, Kartoffeln, Krautsalat","18,50"],
+      ["185","Garnelen-Pfanne","in Metaxasoße mit Paprika, Zwiebel, Broccoli, Champignons, Naturreis","21,90"],
+    ],
+    "Geflügel":[
+      ["404","Putenbrustfilet","gegrillt, Kräuterbutter, Reis, Kartoffeln, Krautsalat","16,50"],
+      ["406","Hähnchenbrustfilet","gegrillt, Kräuterbutter, Reis, Kartoffeln, Krautsalat","16,50"],
+      ["407","Hähnchenbrust indisch","pikante indische Soße, Reis, Kartoffeln, Krautsalat","17,50"],
+      ["408","Hähnchen Metaxa","in Metaxasoße, Reis, Kartoffeln, Krautsalat","17,50"],
+    ],
+    "Spezialitäten des Hauses":[
+      ["420","Gyros Metaxa","Reis, Kartoffeln, Krautsalat","18,00"],
+      ["421","Gyros Metaxa überbacken","mit Käse, Kartoffeln, Krautsalat","18,90"],
+      ["422","Lammfilet Metaxa","Reis, Kartoffeln, Krautsalat","26,90"],
+      ["427","Gyros-Metaxa-Nudeln","Nudeln in Metaxasoße mit Gyros, Zwiebeln, warmes Brot","17,50"],
+    ],
+    "Vegetarisch & Vegan":[
+      ["431","Broccoli in Sahnesauce","mit Käse überbacken, warmes Brot","12,90"],
+      ["432","Spinat in Sahnesauce","Knoblauch, Zwiebeln, Käse überbacken, warmes Brot","12,90"],
+      ["435","Gemüsepfanne","Brokkoli, Bohnen, Tomaten, Zwiebeln, Paprika, Champignons","14,90"],
+    ],
+    "Pizza Ø 26 cm":[
+      ["P1","Margherita","Käse","9,00"],
+      ["P2","Nach Art des Hauses","Hack, Schafskäse, Peperoni, Zwiebeln","11,00"],
+      ["P3","Fantasia","Salami, Schinken, Paprika, Zwiebel, Schafskäse, Thunfisch, Pilze","11,50"],
+      ["P10","Frutti di Mare","Muscheln, Thunfisch, Krabben","12,00"],
+      ["P13","Akropolis","Gyros, Zwiebeln, Schinken, Schafskäse, Salami","13,50"],
+      ["P14","Vegetaria","Broccoli, Pilze, Paprika, Zwiebeln, Mais, Schafskäse","12,50"],
+      ["P17","Chicken-Pizza","mild oder scharf, Pilze, Zwiebeln, Tomaten, Paprika, Schafskäse","13,50"],
+    ],
+    "Getränke":[
+      ["—","Retsina","trocken, 0,25 l Karaffe","6,50"],
+      ["—","Apelia weiß","trocken, 0,25 l","6,00"],
+      ["—","Mavrodaphne","süßer Rotwein, 0,75 l","18,70"],
+      ["—","Ouzo","2 cl","2,00"],
+      ["—","Metaxa","40-jährig, 2 cl","5,50"],
+      ["—","König Pilsener","vom Fass, 0,3 l","3,90"],
+      ["—","Coca Cola","0,33 l","4,40"],
+      ["—","Espresso","klassisch","2,50"],
+    ],
+  };
+
+  function Speisekarte() {
+    const cats = Object.keys(MENU);
+    const [active, setActive] = useState(cats[0]);
+
+    return (
+      <section id="speisekarte" className="relative w-full py-24 md:py-32 overflow-hidden">
+        <div className="absolute inset-0 menu-bg"/>
+        <div className="grain"/>
+        <div className="relative z-10 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+            <div>
+              <div className="text-sm font-body text-white/80 mb-4">// Speisekarte</div>
+              <h2 className="font-heading italic text-white text-5xl md:text-7xl leading-[0.95] tracking-[-2px]">
+                Aus der Karte
+              </h2>
+              <div className="h-4 meander mt-5 opacity-60 max-w-[260px]"/>
+            </div>
+
+            <a href="/speisekarte.pdf" download
+               className="liquid-glass-strong self-start md:self-auto rounded-full px-5 py-3 text-sm font-medium text-white inline-flex items-center gap-2 hover:scale-[1.02] transition-transform">
+              Komplette Karte als PDF <Download className="h-4 w-4"/>
+            </a>
+          </div>
+
+          {/* Tabs */}
+          <div className="liquid-glass rounded-full p-1.5 mb-10 overflow-x-auto no-scrollbar">
+            <div className="flex gap-1 min-w-max">
+              {cats.map(c => (
+                <button key={c} onClick={()=>setActive(c)}
+                  className={`px-4 py-2 text-xs md:text-sm font-medium rounded-full whitespace-nowrap transition
+                    ${active===c ? "bg-white text-black" : "text-white/85 hover:text-white"}`}>
+                  {c}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Menu items */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.4 }}
+              className="grid md:grid-cols-2 gap-3">
+              {MENU[active].map(([nr, name, desc, price],i)=>(
+                <motion.div
+                  key={`${active}-${nr}-${i}`}
+                  initial={{ opacity:0, y:10 }}
+                  animate={{ opacity:1, y:0 }}
+                  transition={{ duration: 0.4, delay: i*0.04 }}
+                  className="liquid-glass rounded-[1.25rem] p-5 flex gap-4 items-start hover:scale-[1.01] transition-transform">
+                  <div className="liquid-glass rounded-[0.75rem] w-12 h-12 flex items-center justify-center shrink-0">
+                    <span className="font-heading italic text-white text-lg leading-none">{nr}</span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h4 className="font-heading italic text-white text-2xl tracking-[-0.5px] leading-tight">{name}</h4>
+                      <span className="font-heading italic text-gold text-xl whitespace-nowrap">{price} €</span>
+                    </div>
+                    <p className="text-white/80 text-sm font-body font-light leading-snug mt-1">{desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+
+          <p className="text-white/70 text-xs font-body mt-10 max-w-3xl">
+            Auf Wunsch servieren wir statt Krautsalat auch Tomaten-Gurkensalat oder statt Reis auch Zaziki (Aufpreis 1,50 €). Alle Gerichte auch außer Haus erhältlich.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
+  /* ----------------------- RESERVIERUNG ---------------------------------- */
+  function Reservieren() {
+    const [form, setForm] = useState({ name:"", email:"", phone:"", date:"", time:"19:00", guests:"2", note:"" });
+    const [submitted, setSubmitted] = useState(false);
+
+    const today = new Date().toISOString().slice(0,10);
+
+    return (
+      <section id="reservieren" className="relative w-full py-24 md:py-32 overflow-hidden">
+        <div className="absolute inset-0 santorini-bg"/>
+        <div className="grain"/>
+        <div className="relative z-10 px-6 md:px-12 lg:px-20 max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-start">
+
+          <div>
+            <div className="text-sm font-body text-white/80 mb-4">// Reservierung</div>
+            <BlurText as="h2" text="Reservieren Sie Ihren Tisch"
+              className="font-heading italic text-white text-5xl md:text-7xl leading-[0.95] tracking-[-2px] text-left justify-start"/>
+            <div className="h-4 meander mt-5 opacity-60 max-w-[260px]"/>
+            <p className="mt-6 text-white/85 font-body font-light max-w-md leading-relaxed">
+              Reservieren Sie bequem online — wir bestätigen Ihre Anfrage in Kürze telefonisch.
+              Für spontane Wünsche erreichen Sie uns auch direkt unter:
+            </p>
+            <a href="tel:+4941915758"
+               className="mt-6 inline-flex items-center gap-3 liquid-glass-strong rounded-full px-5 py-3 text-white">
+              <Phone className="h-5 w-5"/>
+              <span className="font-heading italic text-2xl">04191 / 5758</span>
+            </a>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <div className="liquid-glass rounded-full px-3.5 py-1.5 text-xs text-white/90">Mo Ruhetag</div>
+              <div className="liquid-glass rounded-full px-3.5 py-1.5 text-xs text-white/90">Warme Küche bis 21:00</div>
+              <div className="liquid-glass rounded-full px-3.5 py-1.5 text-xs text-white/90">Außer Haus möglich</div>
+            </div>
+          </div>
+
+          <motion.form
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }}
+            className="liquid-glass-strong rounded-[1.5rem] p-6 md:p-8 space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Field label="Name" value={form.name} onChange={v=>setForm({...form, name:v})} required/>
+              <Field label="Telefon" type="tel" value={form.phone} onChange={v=>setForm({...form, phone:v})} required/>
+            </div>
+            <Field label="E-Mail" type="email" value={form.email} onChange={v=>setForm({...form, email:v})} required/>
+            <div className="grid grid-cols-3 gap-4">
+              <Field label="Datum" type="date" min={today} value={form.date} onChange={v=>setForm({...form, date:v})} required/>
+              <SelectField label="Uhrzeit" value={form.time} onChange={v=>setForm({...form, time:v})}
+                options={["12:00","12:30","13:00","13:30","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00"]}/>
+              <SelectField label="Gäste" value={form.guests} onChange={v=>setForm({...form, guests:v})}
+                options={["1","2","3","4","5","6","7","8","9","10+"]}/>
+            </div>
+            <Field label="Anmerkung (optional)" value={form.note} onChange={v=>setForm({...form, note:v})}
+              placeholder="Allergien, Geburtstag, Wunschplatz …"/>
+
+            <button type="submit"
+              className="liquid-glass rounded-full w-full px-5 py-3.5 text-sm font-medium text-white inline-flex items-center justify-center gap-2 hover:scale-[1.01] transition-transform bg-white/10">
+              Reservierungsanfrage senden <ArrowUpRight className="h-4 w-4"/>
+            </button>
+
+            <AnimatePresence>
+              {submitted && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+                  className="liquid-glass rounded-2xl p-4 text-sm text-white/95">
+                  Ευχαριστούμε! Ihre Anfrage wurde vorgemerkt. Wir bestätigen telefonisch innerhalb von 24 h.
+                  <div className="text-white/60 text-xs mt-1">(Demo-Formular — derzeit ohne Backend-Übermittlung.)</div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.form>
+        </div>
+      </section>
+    );
+  }
+
+  function Field({ label, value, onChange, type="text", min, required, placeholder }) {
+    return (
+      <label className="block">
+        <span className="block text-xs uppercase tracking-wider text-white/70 mb-1.5 font-body">{label}</span>
+        <input
+          type={type} value={value} onChange={e=>onChange(e.target.value)}
+          required={required} min={min} placeholder={placeholder}
+          className="w-full bg-white/5 text-white placeholder-white/40 rounded-2xl px-4 py-3 font-body text-sm
+                     border border-white/15 focus:border-white/40 focus:bg-white/10 outline-none transition"
+          style={{ borderRadius: "1rem" }}/>
+      </label>
+    );
+  }
+  function SelectField({ label, value, onChange, options }) {
+    return (
+      <label className="block">
+        <span className="block text-xs uppercase tracking-wider text-white/70 mb-1.5 font-body">{label}</span>
+        <select
+          value={value} onChange={e=>onChange(e.target.value)}
+          className="w-full bg-white/5 text-white rounded-2xl px-4 py-3 font-body text-sm
+                     border border-white/15 focus:border-white/40 focus:bg-white/10 outline-none transition appearance-none"
+          style={{ borderRadius: "1rem" }}>
+          {options.map(o => <option key={o} value={o} className="bg-aegean-900 text-white">{o}</option>)}
+        </select>
+      </label>
+    );
+  }
+
+  /* ----------------------- ÖFFNUNGSZEITEN & KONTAKT --------------------- */
+  function Oeffnungszeiten() {
+    const days = [
+      ["Montag", "Ruhetag", true],
+      ["Dienstag – Freitag", "12:00 – 14:00  ·  17:00 – 22:00", false],
+      ["Samstag", "17:00 – 22:00", false],
+      ["Sonntag", "12:00 – 14:00  ·  17:00 – 22:00", false],
+      ["Feiertage", "12:00 – 22:00", false],
+    ];
+    return (
+      <section id="oeffnungszeiten" className="relative w-full py-24 md:py-32 overflow-hidden">
+        <div className="absolute inset-0 menu-bg"/>
+        <div className="grain"/>
+        <div className="relative z-10 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-start">
+
+          <div>
+            <div className="text-sm font-body text-white/80 mb-4">// Öffnungszeiten</div>
+            <h2 className="font-heading italic text-white text-5xl md:text-6xl leading-[0.95] tracking-[-2px]">
+              Wann wir für<br/>Sie da sind
+            </h2>
+            <div className="h-4 meander mt-5 opacity-60 max-w-[200px]"/>
+            <div className="mt-8 liquid-glass rounded-[1.25rem] p-6 md:p-8 divide-y divide-white/10">
+              {days.map(([day, hours, closed], i) => (
+                <motion.div
+                  key={day}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i*0.08 }}
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-4">
+                  <span className="font-heading italic text-2xl text-white">{day}</span>
+                  <span className={`font-body ${closed?"text-gold":"text-white/85"}`}>{hours}</span>
+                </motion.div>
+              ))}
+            </div>
+            <p className="text-white/70 text-xs font-body mt-5">
+              Warme Küche bis 21:00 Uhr · Mittagstisch Dienstag bis Freitag von 12:00 – 14:00 Uhr · Alle Gerichte auch außer Haus.
+            </p>
+          </div>
+
+          <div id="kontakt">
+            <div className="text-sm font-body text-white/80 mb-4">// Kontakt</div>
+            <h2 className="font-heading italic text-white text-5xl md:text-6xl leading-[0.95] tracking-[-2px]">
+              Besuchen Sie<br/>uns
+            </h2>
+            <div className="h-4 meander mt-5 opacity-60 max-w-[200px]"/>
+
+            <div className="mt-8 space-y-4">
+              <a href="https://maps.google.com/?q=Rudolf-Diesel-Straße+1,+24568+Kaltenkirchen"
+                 target="_blank" rel="noreferrer"
+                 className="liquid-glass rounded-[1.25rem] p-5 flex items-start gap-4 hover:bg-white/5 transition">
+                <div className="liquid-glass rounded-[0.75rem] w-12 h-12 flex items-center justify-center shrink-0">
+                  <MapPin className="h-5 w-5 text-white"/>
+                </div>
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-white/60">Adresse</div>
+                  <div className="font-heading italic text-2xl text-white leading-tight">Rudolf-Diesel-Straße 1</div>
+                  <div className="font-body text-white/80">24568 Kaltenkirchen</div>
+                </div>
+              </a>
+
+              <a href="tel:+4941915758"
+                 className="liquid-glass rounded-[1.25rem] p-5 flex items-start gap-4 hover:bg-white/5 transition">
+                <div className="liquid-glass rounded-[0.75rem] w-12 h-12 flex items-center justify-center shrink-0">
+                  <Phone className="h-5 w-5 text-white"/>
+                </div>
+                <div>
+                  <div className="text-xs uppercase tracking-wider text-white/60">Telefon</div>
+                  <div className="font-heading italic text-2xl text-white">04191 / 5758</div>
+                  <div className="font-body text-white/80">oder 04191 / 954379</div>
+                </div>
+              </a>
+
+              <div className="liquid-glass rounded-[1.25rem] overflow-hidden">
+                <iframe
+                  title="Akropolis Kaltenkirchen Karte"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=9.9520%2C53.8260%2C9.9920%2C53.8460&layer=mapnik&marker=53.8360%2C9.9720"
+                  className="w-full h-72 border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"/>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  /* ----------------------- FOOTER --------------------------------------- */
+  function Footer() {
+    return (
+      <footer className="relative w-full py-14 overflow-hidden">
+        <div className="absolute inset-0" style={{background:"linear-gradient(180deg,#04101e 0%, #020a14 100%)"}}/>
+        <div className="relative z-10 px-6 md:px-12 lg:px-20 max-w-7xl mx-auto">
+          <div className="h-4 meander opacity-60 max-w-[300px] mb-8"/>
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+            <div>
+              <div className="flex items-center gap-3">
+                <div className="liquid-glass w-12 h-12 rounded-full flex items-center justify-center">
+                  <span className="font-heading italic text-white text-3xl leading-none -mt-1">α</span>
+                </div>
+                <div>
+                  <div className="font-heading italic text-white text-3xl leading-none">Akropolis</div>
+                  <div className="text-xs text-white/70 tracking-wider uppercase">Kaltenkirchen · seit 1983</div>
+                </div>
+              </div>
+              <p className="mt-5 text-sm text-white/75 max-w-md font-body font-light leading-relaxed">
+                Authentische griechische Küche, herzliche Gastfreundschaft und Tradition seit über vier Jahrzehnten —
+                Καλή όρεξη!
+              </p>
+            </div>
+
+            <div className="flex flex-col md:items-end gap-3 text-sm font-body">
+              <a href="#speisekarte" className="text-white/80 hover:text-white">Speisekarte</a>
+              <a href="#reservieren" className="text-white/80 hover:text-white">Reservieren</a>
+              <a href="#ueber-uns"   className="text-white/80 hover:text-white">Über uns</a>
+              <a href="/speisekarte.pdf" download className="text-white/80 hover:text-white inline-flex items-center gap-1">
+                PDF Speisekarte <Download className="h-3.5 w-3.5"/>
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-10 pt-6 border-t border-white/10 flex flex-col md:flex-row gap-3 md:items-center md:justify-between text-xs text-white/55 font-body">
+            <span>© {new Date().getFullYear()} Restaurant Akropolis · Rudolf-Diesel-Straße 1, 24568 Kaltenkirchen</span>
+            <span className="font-heading italic text-white/80 text-base">Καλώς ορίσατε</span>
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
+  /* ----------------------- App ----------------------------------------- */
+  function App() {
+    return (
+      <>
+        <Hero/>
+        <Spezialitaeten/>
+        <UeberUns/>
+        <Speisekarte/>
+        <Reservieren/>
+        <Oeffnungszeiten/>
+        <Footer/>
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
