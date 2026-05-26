@@ -1,0 +1,397 @@
+/* ===== Fonts via Google Fonts CDN ===== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ===== Scope-Container: alles unter .mg-haus-norderstedt
+   damit keine globalen Styles deiner Seite überschrieben werden ===== */
+.mg-haus-norderstedt {
+  --navy-900: #0a1733;
+  --navy-800: #122148;
+  --navy-700: #1c2d5f;
+  --navy-600: #2a3d75;
+  --gold-500: #c9a35a;
+  --gold-600: #b48a3f;
+  --gold-400: #d9bd80;
+  --gold-100: #f4ecd8;
+  --gold-50:  #faf5e6;
+  --ink:      #161a25;
+  --ink-2:    #3a4055;
+  --ink-3:    #6b7184;
+  --paper:    #fbf9f4;
+  --paper-2:  #f4efe3;
+  --line:     #e6dfca;
+  --line-2:   #d8cea9;
+  --red-500:  #b04848;
+  --green-500:#3d8a55;
+
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.mg-haus-norderstedt *,
+.mg-haus-norderstedt *::before,
+.mg-haus-norderstedt *::after { box-sizing: border-box; }
+
+.mg-haus-norderstedt .serif { font-family: 'Cormorant Garamond', 'Georgia', serif; font-weight: 500; }
+.mg-haus-norderstedt a { color: var(--navy-800); text-decoration: none; border-bottom: 1px solid var(--gold-500); }
+.mg-haus-norderstedt a:hover { color: var(--gold-600); }
+
+/* ===== Top bar ===== */
+.mg-haus-norderstedt .topbar { background: var(--navy-900); color: #fff; border-bottom: 1px solid var(--gold-600); }
+.mg-haus-norderstedt .topbar-inner {
+  max-width: 1280px; margin: 0 auto;
+  padding: 18px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.mg-haus-norderstedt .topbar-logo { display: flex; align-items: center; gap: 14px; }
+.mg-haus-norderstedt .topbar-logo .mg-logo { height: 44px; width: 44px; display: block; }
+.mg-haus-norderstedt .topbar-logo span { font-family: 'Cormorant Garamond', serif; font-size: 18px; letter-spacing: 0.18em; color: var(--gold-400); text-transform: uppercase; }
+.mg-haus-norderstedt .topbar-nav { display: flex; gap: 36px; color: #d6d9e3; }
+.mg-haus-norderstedt .topbar-nav a { color: inherit; border: none; font-weight: 400; }
+.mg-haus-norderstedt .topbar-nav a:hover { color: var(--gold-400); }
+
+/* ===== Crumbs ===== */
+.mg-haus-norderstedt .crumbs { max-width: 1280px; margin: 0 auto; padding: 26px 48px 0; font-size: 13px; color: var(--ink-3); letter-spacing: 0.04em; }
+.mg-haus-norderstedt .crumbs a { color: var(--ink-3); border: none; }
+.mg-haus-norderstedt .crumbs a:hover { color: var(--gold-600); }
+.mg-haus-norderstedt .crumbs .sep { margin: 0 10px; color: var(--line-2); }
+
+/* ===== Hero ===== */
+.mg-haus-norderstedt .hero {
+  max-width: 1280px; margin: 0 auto;
+  padding: 36px 48px 48px;
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px;
+  align-items: end;
+  border-bottom: 1px solid var(--line);
+}
+.mg-haus-norderstedt .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-600); font-weight: 600; }
+.mg-haus-norderstedt .eyebrow::before { content: ""; width: 36px; height: 1px; background: var(--gold-500); }
+.mg-haus-norderstedt h1.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 64px;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  margin: 22px 0 24px;
+  color: var(--navy-900);
+}
+.mg-haus-norderstedt h1.hero-title em { color: var(--gold-600); font-style: italic; font-weight: 500; }
+.mg-haus-norderstedt .hero-lede { font-size: 20px; line-height: 1.55; color: var(--ink-2); max-width: 560px; }
+.mg-haus-norderstedt .hero-meta {
+  display: flex; gap: 32px;
+  margin-top: 36px; padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3);
+}
+.mg-haus-norderstedt .hero-meta b { display: block; color: var(--navy-800); font-weight: 600; margin-bottom: 4px; letter-spacing: 0.04em; }
+
+/* Hero-Art: 5-Schritte-Visual */
+.mg-haus-norderstedt .hero-art {
+  background: var(--navy-900);
+  color: #fff;
+  border-radius: 4px;
+  padding: 44px 40px;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 30px 60px -30px rgba(10,23,51,0.35);
+}
+.mg-haus-norderstedt .hero-art::before { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(201,163,90,0.35); pointer-events: none; border-radius: 2px; }
+.mg-haus-norderstedt .hero-art-tag { font-size: 11px; letter-spacing: 0.3em; color: var(--gold-400); text-transform: uppercase; }
+.mg-haus-norderstedt .hero-art h2.h-h {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 500; line-height: 1.1; margin: 14px 0 22px;
+  color: #fff;
+}
+.mg-haus-norderstedt .hero-steps { display: flex; flex-direction: column; gap: 14px; padding: 0; margin: 0; }
+.mg-haus-norderstedt .hero-steps li {
+  list-style: none; display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 14px;
+  padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 14px; color: #d8dcea;
+}
+.mg-haus-norderstedt .hero-steps li:last-child { border-bottom: none; padding-bottom: 0; }
+.mg-haus-norderstedt .hero-steps .n {
+  font-family: 'Cormorant Garamond', serif; font-weight: 600;
+  color: var(--gold-400); font-size: 28px;
+  border: 1px solid rgba(201,163,90,0.45);
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+}
+.mg-haus-norderstedt .hero-steps b { color: #fff; font-weight: 600; font-family: 'Cormorant Garamond', serif; font-size: 17px; display: block; margin-bottom: 1px; }
+
+/* ===== Article wrap ===== */
+.mg-haus-norderstedt .wrap { max-width: 1280px; margin: 0 auto; padding: 64px 48px 96px; display: grid; grid-template-columns: 280px 1fr; gap: 72px; align-items: start; }
+.mg-haus-norderstedt aside.toc { position: sticky; top: 32px; font-size: 14px; }
+.mg-haus-norderstedt .toc h3 { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-600); font-weight: 700; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line-2); }
+.mg-haus-norderstedt .toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+.mg-haus-norderstedt .toc li { counter-increment: toc; padding: 10px 0 10px 36px; position: relative; border-bottom: 1px solid var(--line); line-height: 1.4; }
+.mg-haus-norderstedt .toc li:last-child { border-bottom: none; }
+.mg-haus-norderstedt .toc li::before {
+  content: counter(toc, decimal-leading-zero);
+  position: absolute; left: 0; top: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold-600); font-size: 16px; font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.mg-haus-norderstedt .toc a { color: var(--ink-2); border: none; }
+.mg-haus-norderstedt .toc a:hover { color: var(--navy-900); }
+
+.mg-haus-norderstedt article { max-width: 760px; }
+
+.mg-haus-norderstedt h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.15;
+  color: var(--navy-900);
+  margin: 80px 0 12px;
+  letter-spacing: -0.005em;
+}
+.mg-haus-norderstedt h2:first-of-type { margin-top: 0; }
+.mg-haus-norderstedt h2 .sec-num {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--gold-600); font-weight: 600;
+  margin-bottom: 16px;
+}
+.mg-haus-norderstedt h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 25px; color: var(--navy-800); margin: 36px 0 8px; }
+.mg-haus-norderstedt p { margin: 0 0 18px; }
+.mg-haus-norderstedt p.lead { font-size: 21px; line-height: 1.6; color: var(--ink-2); }
+.mg-haus-norderstedt p.lead::first-letter {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 78px;
+  float: left;
+  line-height: 0.85;
+  padding: 6px 14px 0 0;
+  color: var(--gold-600);
+  font-weight: 600;
+}
+.mg-haus-norderstedt p.footnote { font-size: 14px; color: var(--ink-3); margin-top: 10px; }
+.mg-haus-norderstedt article ul,
+.mg-haus-norderstedt article ol { padding-left: 22px; }
+.mg-haus-norderstedt article li { margin-bottom: 8px; }
+
+/* ===== Stat strip ===== */
+.mg-haus-norderstedt .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 36px 0 12px; border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+.mg-haus-norderstedt .stat { padding: 22px 20px 22px 0; border-right: 1px solid var(--line); }
+.mg-haus-norderstedt .stat:last-child { border-right: none; padding-right: 0; }
+.mg-haus-norderstedt .stat-label { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+.mg-haus-norderstedt .stat-val { font-family: 'Cormorant Garamond', serif; font-size: 38px; line-height: 1; color: var(--navy-900); font-weight: 600; }
+.mg-haus-norderstedt .stat-val small { font-size: 16px; color: var(--gold-600); font-weight: 500; margin-left: 2px; }
+.mg-haus-norderstedt .stat-delta { margin-top: 6px; font-size: 12px; color: var(--ink-3); letter-spacing: 0.02em; }
+.mg-haus-norderstedt .stat-delta.up { color: #2f7a3d; }
+.mg-haus-norderstedt .stat-delta.down { color: #a44; }
+
+/* ===== Price table ===== */
+.mg-haus-norderstedt .price-table { margin: 28px 0 8px; border-top: 1px solid var(--navy-800); }
+.mg-haus-norderstedt .price-row { display: grid; grid-template-columns: 1.4fr 1fr 1.6fr; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.mg-haus-norderstedt .price-row.head { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); padding: 14px 0; border-bottom: 1px solid var(--line-2); }
+.mg-haus-norderstedt .price-type { font-family: 'Cormorant Garamond', serif; font-size: 24px; color: var(--navy-900); font-weight: 600; }
+.mg-haus-norderstedt .price-type small { display: block; font-family: 'Inter', sans-serif; font-size: 12px; color: var(--ink-3); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; margin-top: 4px; }
+.mg-haus-norderstedt .price-range { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--gold-600); font-weight: 600; white-space: nowrap; }
+.mg-haus-norderstedt .price-range small { font-size: 14px; color: var(--ink-3); font-family: 'Inter', sans-serif; font-weight: 400; margin-left: 6px; }
+.mg-haus-norderstedt .price-bar { height: 6px; background: var(--paper-2); border-radius: 2px; position: relative; overflow: hidden; }
+.mg-haus-norderstedt .price-bar span { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, var(--gold-400), var(--gold-600)); border-radius: 2px; }
+
+/* ===== Pullquote ===== */
+.mg-haus-norderstedt .pull {
+  margin: 36px 0; padding: 28px 0 28px 36px;
+  border-left: 3px solid var(--gold-500);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; line-height: 1.35;
+  color: var(--navy-900); font-style: italic;
+}
+.mg-haus-norderstedt .pull cite { display: block; margin-top: 14px; font-family: 'Inter', sans-serif; font-style: normal; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ===== Process timeline (5 steps) ===== */
+.mg-haus-norderstedt .timeline {
+  margin: 32px 0;
+  background: var(--navy-900); color: #fff;
+  padding: 36px 36px 30px;
+  border-radius: 4px; position: relative;
+}
+.mg-haus-norderstedt .timeline::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(201,163,90,0.25); pointer-events: none; border-radius: 2px; }
+.mg-haus-norderstedt .timeline h4 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; margin: 0 0 4px; color: #fff; }
+.mg-haus-norderstedt .timeline h4 small { display: block; font-family: 'Inter',sans-serif; font-size: 11px; letter-spacing: 0.22em; color: var(--gold-400); text-transform: uppercase; margin-bottom: 6px; font-weight: 600; }
+.mg-haus-norderstedt .timeline-row {
+  display: grid; grid-template-columns: 60px 1fr 100px;
+  align-items: center; gap: 22px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.mg-haus-norderstedt .timeline-row:last-child { border-bottom: none; padding-bottom: 4px; }
+.mg-haus-norderstedt .timeline-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 600;
+  color: var(--gold-400);
+  border: 1px solid rgba(201,163,90,0.4);
+  width: 60px; height: 60px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+}
+.mg-haus-norderstedt .timeline-text b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 19px; color: #fff; font-weight: 600; margin-bottom: 2px; }
+.mg-haus-norderstedt .timeline-text span { font-size: 14px; color: rgba(255,255,255,0.7); }
+.mg-haus-norderstedt .timeline-dur { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: var(--gold-400); text-align: right; }
+.mg-haus-norderstedt .timeline-dur small { display: block; font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.18em; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-top: 2px; }
+
+/* ===== Documents checklist ===== */
+.mg-haus-norderstedt .docs {
+  margin: 28px 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--line); border: 1px solid var(--line);
+}
+.mg-haus-norderstedt .doc { background: var(--paper); padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; }
+.mg-haus-norderstedt .doc-icon {
+  flex-shrink: 0; width: 32px; height: 32px;
+  border: 1px solid var(--gold-500);
+  color: var(--gold-600); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600;
+  background: #fff;
+}
+.mg-haus-norderstedt .doc b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 18px; color: var(--navy-900); margin-bottom: 2px; line-height: 1.2; }
+.mg-haus-norderstedt .doc span { font-size: 13.5px; color: var(--ink-2); line-height: 1.45; }
+
+/* ===== Compare maker vs private ===== */
+.mg-haus-norderstedt .vs {
+  margin: 32px 0;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+.mg-haus-norderstedt .vs-head {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  background: var(--navy-900); color: #fff;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 600;
+}
+.mg-haus-norderstedt .vs-head > div { padding: 16px 20px; border-right: 1px solid rgba(255,255,255,0.1); }
+.mg-haus-norderstedt .vs-head > div:last-child { border-right: none; }
+.mg-haus-norderstedt .vs-head .label { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-400); font-weight: 600; }
+.mg-haus-norderstedt .vs-row {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+}
+.mg-haus-norderstedt .vs-row > div { padding: 14px 20px; border-right: 1px solid var(--line); display: flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.mg-haus-norderstedt .vs-row > div:first-child { color: var(--navy-900); font-weight: 600; font-family: 'Cormorant Garamond', serif; font-size: 17px; }
+.mg-haus-norderstedt .vs-row > div:last-child { border-right: none; }
+.mg-haus-norderstedt .vs-tick { color: var(--green-500); font-weight: 700; }
+.mg-haus-norderstedt .vs-cross { color: var(--red-500); font-weight: 700; }
+.mg-haus-norderstedt .vs-icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; font-size: 13px; line-height: 1; }
+.mg-haus-norderstedt .vs-icon.ok { background: rgba(61,138,85,0.12); color: var(--green-500); }
+.mg-haus-norderstedt .vs-icon.no { background: rgba(176,72,72,0.12); color: var(--red-500); }
+.mg-haus-norderstedt .vs-icon.partial { background: rgba(180,138,63,0.15); color: var(--gold-600); }
+
+/* ===== Sensitive scenario cards ===== */
+.mg-haus-norderstedt .scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 28px 0; }
+.mg-haus-norderstedt .scen {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold-500);
+  background: #fff;
+  padding: 22px 22px 24px;
+  border-radius: 2px;
+}
+.mg-haus-norderstedt .scen-tag { font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-600); font-weight: 700; }
+.mg-haus-norderstedt .scen h5 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 22px; color: var(--navy-900); margin: 6px 0 10px; }
+.mg-haus-norderstedt .scen p { font-size: 14.5px; color: var(--ink-2); margin: 0 0 8px; line-height: 1.55; }
+.mg-haus-norderstedt .scen p:last-child { margin-bottom: 0; }
+
+/* ===== CTA ===== */
+.mg-haus-norderstedt .cta {
+  margin: 60px 0 0;
+  background: linear-gradient(140deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--navy-700) 100%);
+  color: #fff; padding: 56px 56px 52px;
+  border-radius: 6px; position: relative; overflow: hidden;
+}
+.mg-haus-norderstedt .cta::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(201,163,90,0.35); pointer-events: none; border-radius: 3px; }
+.mg-haus-norderstedt .cta::after { content: ""; position: absolute; right: -120px; top: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle at center, rgba(201,163,90,0.18), transparent 60%); }
+.mg-haus-norderstedt .cta-eyebrow { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-400); font-weight: 600; }
+.mg-haus-norderstedt .cta h2 { color: #fff; margin: 14px 0 16px; font-size: 42px; }
+.mg-haus-norderstedt .cta h2 em { color: var(--gold-400); font-style: italic; }
+.mg-haus-norderstedt .cta p { color: #d8dcea; font-size: 17px; max-width: 580px; margin-bottom: 32px; }
+.mg-haus-norderstedt .btn {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: var(--gold-500); color: var(--navy-900);
+  padding: 18px 28px;
+  font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+  border: none; border-radius: 2px; cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+}
+.mg-haus-norderstedt .btn:hover { background: var(--gold-400); transform: translateY(-1px); }
+.mg-haus-norderstedt .btn svg { width: 16px; height: 16px; }
+.mg-haus-norderstedt .btn.btn-soft {
+  background: transparent;
+  color: var(--gold-400);
+  border: 1px solid var(--gold-500);
+  padding: 14px 22px;
+  margin-left: 14px;
+}
+.mg-haus-norderstedt .btn.btn-soft:hover { background: rgba(201,163,90,0.1); }
+.mg-haus-norderstedt .trust { display: flex; gap: 28px; margin-top: 24px; font-size: 13px; color: rgba(255,255,255,0.7); flex-wrap: wrap; }
+.mg-haus-norderstedt .trust span { display: inline-flex; align-items: center; gap: 8px; }
+.mg-haus-norderstedt .trust svg { width: 14px; height: 14px; color: var(--gold-400); }
+
+/* ===== Inline mini CTA ===== */
+.mg-haus-norderstedt .mini-cta {
+  margin: 30px 0;
+  padding: 22px 26px;
+  border: 1px solid var(--line-2);
+  border-left: 4px solid var(--gold-500);
+  background: var(--gold-50);
+  border-radius: 2px;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+}
+.mg-haus-norderstedt .mini-cta b { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--navy-900); font-weight: 600; display: block; margin-bottom: 2px; }
+.mg-haus-norderstedt .mini-cta span { font-size: 14.5px; color: var(--ink-2); }
+.mg-haus-norderstedt .mini-cta a {
+  flex-shrink: 0;
+  background: var(--navy-900); color: var(--gold-400);
+  padding: 12px 20px;
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600;
+  border-radius: 2px; border: none;
+}
+.mg-haus-norderstedt .mini-cta a:hover { background: var(--navy-800); color: #e6cf95; }
+
+/* ===== Footer ===== */
+.mg-haus-norderstedt footer { background: var(--navy-900); color: #aab0c2; padding: 48px 0 36px; margin-top: 80px; border-top: 4px solid var(--gold-500); }
+.mg-haus-norderstedt .foot-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.mg-haus-norderstedt .foot-inner a { color: var(--gold-400); border: none; }
+
+/* ===== Author ===== */
+.mg-haus-norderstedt .author { display: flex; gap: 20px; align-items: center; margin: 48px 0 0; padding: 24px; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--gold-500); border-radius: 2px; }
+.mg-haus-norderstedt .author-avatar { width: 76px; height: 76px; background: var(--navy-900); color: var(--gold-400); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 600; flex-shrink: 0; border-radius: 50%; }
+.mg-haus-norderstedt .author-text { font-size: 14px; color: var(--ink-2); line-height: 1.55; }
+.mg-haus-norderstedt .author-text b { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--navy-900); font-weight: 600; display: block; margin-bottom: 2px; }
+
+@media (max-width: 1080px) {
+  .mg-haus-norderstedt .wrap { grid-template-columns: 1fr; padding: 48px 32px; }
+  .mg-haus-norderstedt aside.toc { position: static; }
+  .mg-haus-norderstedt .hero { grid-template-columns: 1fr; padding: 24px 32px 36px; gap: 32px; }
+  .mg-haus-norderstedt h1.hero-title { font-size: 44px; }
+  .mg-haus-norderstedt .topbar-inner,
+  .mg-haus-norderstedt .crumbs,
+  .mg-haus-norderstedt .foot-inner { padding-left: 24px; padding-right: 24px; }
+  .mg-haus-norderstedt .topbar-nav { display: none; }
+  .mg-haus-norderstedt .stats { grid-template-columns: repeat(2, 1fr); }
+  .mg-haus-norderstedt .docs { grid-template-columns: 1fr; }
+  .mg-haus-norderstedt .scenarios { grid-template-columns: 1fr; }
+  .mg-haus-norderstedt .vs-head,
+  .mg-haus-norderstedt .vs-row { grid-template-columns: 1.2fr 1fr 1fr; font-size: 13.5px; }
+  .mg-haus-norderstedt .vs-row > div,
+  .mg-haus-norderstedt .vs-head > div { padding: 12px 14px; }
+  .mg-haus-norderstedt .cta { padding: 36px 28px; }
+  .mg-haus-norderstedt .cta h2 { font-size: 30px; }
+  .mg-haus-norderstedt .mini-cta { flex-direction: column; align-items: flex-start; }
+  .mg-haus-norderstedt .timeline-row { grid-template-columns: 48px 1fr; }
+  .mg-haus-norderstedt .timeline-dur { grid-column: 2; text-align: left; }
+  .mg-haus-norderstedt .timeline-num { width: 48px; height: 48px; font-size: 26px; }
+}
